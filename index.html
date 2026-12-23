@@ -413,6 +413,8 @@ function lms(){
     'complete'
   ];
   try{msgs.forEach(m=>window.parent.postMessage(m,'*'))}catch(e){}
+  /* SCORM SIGNAL (wrapper index.html): layar hasil (tombol "Main lagi") tampil -> misi selesai */
+  try{if(window.parent!==window)window.parent.postMessage({jenis:'GAME_SELESAI',nilai:pct},'*')}catch(e){}
   const P=window.parent;
   ['setComplete','markComplete','lmsComplete','completeActivity','enableNext','enableNextButton','onGameComplete','activityCompleted','gameComplete'].forEach(f=>{try{typeof P[f]=='function'&&P[f](d)}catch(e){}});
   try{
